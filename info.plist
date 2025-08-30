@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.random-instapaper.workflow</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Taisuke Mino</string>
+	<key>description</key>
+	<string>Randomly select and open articles from your Instapaper account</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Random Instapaper</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>instapaper</string>
+				<key>subtext</key>
+				<string>Random article from your Instapaper account</string>
+				<key>text</key>
+				<string>Random Instapaper Article</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>python3 random_instapaper.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>{query}</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Random Instapaper Workflow
+
+Randomly select and open articles from your Instapaper account.
+
+### Setup
+1. Get Instapaper API credentials:
+   - Go to https://www.instapaper.com/main/request_oauth_consumer_token
+   - Request OAuth consumer credentials for your personal use
+   - You'll receive consumer_key and consumer_secret via email
+2. Configure the workflow environment variables:
+   - Right-click the workflow → "Configure Workflow Environment Variables"  
+   - Add: INSTAPAPER_CONSUMER_ID = your-consumer-key
+   - Add: INSTAPAPER_CONSUMER_SECRET = your-consumer-secret
+   - Add: INSTAPAPER_USERNAME = your-instapaper-username
+   - Add: INSTAPAPER_PASSWORD = your-instapaper-password
+
+### Usage
+- `instapaper` - Random article from your unread list
+
+### Features
+- Access to your unread articles
+- Smart caching (5 minutes)
+- Simple OAuth authentication
+- Error logging
+
+### Troubleshooting  
+- Check your Instapaper credentials are valid
+- Look at ~/.alfred_random_instapaper.log for errors
+- Ensure you have articles in your Instapaper account</string>
+	<key>uidata</key>
+	<dict>
+		<key>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>440</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Get from https://www.instapaper.com/main/request_oauth_consumer_token</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Instapaper OAuth consumer key</string>
+			<key>label</key>
+			<string>Consumer Key</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>INSTAPAPER_CONSUMER_ID</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Consumer secret from OAuth request</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Instapaper OAuth consumer secret</string>
+			<key>label</key>
+			<string>Consumer Secret</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>INSTAPAPER_CONSUMER_SECRET</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Your Instapaper username</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Instapaper account username</string>
+			<key>label</key>
+			<string>Username</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>INSTAPAPER_USERNAME</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Your Instapaper password</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Instapaper account password</string>
+			<key>label</key>
+			<string>Password</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>INSTAPAPER_PASSWORD</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com</string>
+</dict>
+</plist>
